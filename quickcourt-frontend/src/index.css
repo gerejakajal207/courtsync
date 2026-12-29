@@ -1,0 +1,83 @@
+/* This one line turns on Tailwind CSS. */
+@import "tailwindcss";
+
+/* CourtSync colors: a blue hard court, its green surround and a yellow ball. */
+@theme {
+  --font-sans: "Archivo", "Segoe UI", system-ui, sans-serif;
+  --color-court-50: #eff5fb;
+  --color-court-100: #dbe8f5;
+  --color-court-200: #b7cfe9;
+  --color-court-300: #86abd6;
+  --color-court-500: #2f66ab;
+  --color-court-600: #1f5496;
+  --color-court-700: #194579;
+  --color-court-800: #15375f;
+  --color-court-900: #112a48;
+  --color-turf-50: #edf6f0;
+  --color-turf-200: #b4d6c1;
+  --color-turf-500: #3f8a60;
+  --color-turf-600: #2f7350;
+  --color-turf-700: #245b3f;
+  --color-ball: #dfee4b;
+  --color-ink: #14202c;
+  --color-muted: #55626f;
+  --color-line: #dfe3e6;
+  --color-ground: #f6f7f6;
+  --shadow-soft: 0 1px 2px rgb(20 32 44 / 0.05), 0 6px 20px -8px rgb(20 32 44 / 0.12);
+  --shadow-lift: 0 2px 4px rgb(20 32 44 / 0.06), 0 18px 36px -14px rgb(20 32 44 / 0.28);
+}
+
+@layer base {
+  html { color-scheme: light; }
+  body { @apply bg-ground font-sans text-ink antialiased; }
+  h1, h2, h3 { text-wrap: balance; }
+  h1, .display { font-stretch: 115%; letter-spacing: -0.02em; }
+  button:not(:disabled) { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--color-court-300); outline-offset: 2px; }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold whitespace-nowrap transition duration-150 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50;
+  }
+  .btn-primary { @apply bg-court-600 text-white hover:bg-court-700; }
+  .btn-quiet { @apply border border-line bg-white text-ink hover:border-court-300 hover:bg-court-50; }
+  .btn-danger { @apply bg-red-700 text-white hover:bg-red-800; }
+  .btn-danger-quiet { @apply border border-line bg-white text-red-700 hover:border-red-300 hover:bg-red-50; }
+
+  .panel { @apply rounded-2xl border border-line bg-white shadow-soft; }
+  .label { @apply block text-sm font-semibold text-ink; }
+  .input {
+    @apply mt-1.5 block min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-base font-normal text-ink transition placeholder:text-slate-500 hover:border-court-300 focus:border-court-600 focus:ring-3 focus:ring-court-100 focus:outline-none sm:text-sm;
+  }
+  .link { @apply font-semibold text-court-600 underline decoration-court-200 decoration-2 underline-offset-4 hover:decoration-court-600; }
+
+  /* Diagonal stripes: a slot taken out for maintenance. */
+  .hatched {
+    background-image: repeating-linear-gradient(135deg, transparent 0 5px, rgb(180 120 20 / 0.16) 5px 7px);
+  }
+}
+
+/* ---------- Motion ---------- */
+@keyframes rise { from { opacity: 0; transform: translateY(12px); } }
+@keyframes pop { from { opacity: 0; transform: translateY(10px) scale(0.97); } }
+@keyframes fade { from { opacity: 0; } }
+@keyframes grow-x { from { transform: scaleX(0); } }
+@keyframes grow-y { from { transform: scaleY(0); } }
+@keyframes rally {
+  0%, 100% { transform: translate(-150px, 46px); }
+  25% { transform: translate(0, 10px) scale(1.5); }
+  50% { transform: translate(165px, -52px); }
+  75% { transform: translate(0, -4px) scale(1.5); }
+}
+.rise { animation: rise 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: calc(var(--i, 0) * 45ms); }
+.grow-x { transform-origin: left; animation: grow-x 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.grow-y { transform-origin: bottom; animation: grow-y 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.rally { animation: rally 5s ease-in-out infinite; }
+
+dialog[open] { animation: pop 0.22s ease-out; }
+dialog::backdrop { background: rgb(17 42 72 / 0.6); animation: fade 0.2s; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after, ::backdrop { animation: none !important; transition: none !important; }
+}
