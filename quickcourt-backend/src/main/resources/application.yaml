@@ -1,10 +1,21 @@
+server:
+  port: ${PORT:8080}
+  # The host handles https and passes requests on; this lets the app see the real address
+  forward-headers-strategy: native
+  servlet:
+    session:
+      cookie:
+        same-site: lax
+
 spring:
   application:
     name: quickcourt
   datasource:
-    url: jdbc:postgresql://localhost:5432/quickcourt
-    username: postgres
-    password: Kajal2727
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/quickcourt}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:Kajal2727}
+    hikari:
+      maximum-pool-size: 5
   mail:
     host: ${MAIL_HOST:smtp.gmail.com}
     port: ${MAIL_PORT:587}

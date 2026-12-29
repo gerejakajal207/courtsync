@@ -1,4 +1,5 @@
-const BASE = 'http://localhost:8080/api'
+// Online, the backend serves this site too, so the address is the same.
+const BASE = import.meta.env.DEV ? 'http://localhost:8080/api' : '/api'
 
 // App listens here, to react when the backend says "log in" (401) or "not allowed" (403).
 let accessListener = null

@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: courtsync
+    runtime: docker
+    plan: free
+    region: singapore
+    healthCheckPath: /index.html
+    envVars:
+      # Paste the Neon "Java" connection string here when Render asks for it
+      - key: DB_URL
+        sync: false

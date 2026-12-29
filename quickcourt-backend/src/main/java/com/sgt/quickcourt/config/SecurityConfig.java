@@ -34,7 +34,9 @@ public class SecurityConfig {
                         .requestMatchers("/api/bookings/**", "/api/saved-venues/**").hasRole("USER")
                         .requestMatchers("/api/owner/**").hasRole("OWNER")
                         .requestMatchers("/api/admin/**").hasRole("ADMIN")
-                        .anyRequest().authenticated()
+                        .requestMatchers("/api/**").authenticated()
+                        // Everything else is the website itself (html, scripts, photos)
+                        .anyRequest().permitAll()
                 )
                 .formLogin(form -> form
                         .loginProcessingUrl("/api/auth/login")
